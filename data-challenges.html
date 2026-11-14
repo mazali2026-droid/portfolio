@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artifact 4 – Data Challenges in ML | Mazhar Ali</title>
+<meta name="description" content="Portfolio Artifact 4: three real-world machine learning data challenges covering data cleaning, bias and distribution shift, and privacy, security, and governance.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0f1a; --surface: #121c2e; --text: #e8eef7; --muted: #93a3b8; --line: #22324b;
+    --accent: #22d3ee; --accent-soft: rgba(34,211,238,0.10);
+    --good: #34d399; --good-soft: rgba(52,211,153,0.12);
+    --danger: #f87171; --danger-soft: rgba(248,113,113,0.12);
+    --warn: #fbbf24; --warn-soft: rgba(251,191,36,0.12);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Inter", system-ui, -apple-system, Segoe UI, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 16px; }
+  header.top {
+    position: sticky; top: 0; z-index: 10;
+    border-bottom: 1px solid var(--line);
+    background: rgba(10,15,26,0.85); backdrop-filter: blur(10px);
+  }
+  header.top .wrap {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 14px; padding-bottom: 14px; gap: 12px; flex-wrap: wrap;
+  }
+  header.top a { color: var(--accent); text-decoration: none; font-weight: 500; }
+  header.top a:hover { text-decoration: underline; }
+  .name { font-family: "JetBrains Mono", monospace; color: var(--accent); font-weight: 500; }
+  .hero { padding: 48px 0 28px; }
+  h1 .grad { background: linear-gradient(90deg, #22d3ee, #3b82f6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .eyebrow {
+    display: inline-block; font-family: "JetBrains Mono", monospace; font-size: 13px; font-weight: 600; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--accent); background: var(--accent-soft);
+    padding: 4px 10px; border-radius: 999px;
+  }
+  h1 {
+    font-family: "Space Grotesk", Inter, system-ui, sans-serif;
+    font-size: clamp(30px, 5vw, 42px); line-height: 1.15; margin: 16px 0 12px;
+  }
+  .lede { font-size: 18px; color: var(--muted); max-width: 680px; margin: 0; }
+  .meta {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px; margin-top: 28px;
+  }
+  .meta div {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .meta dt { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 0; }
+  .meta dd { margin: 2px 0 0; font-weight: 500; }
+  section { padding: 28px 0; border-top: 1px solid var(--line); }
+  h2 {
+    font-family: "Space Grotesk", Inter, system-ui, sans-serif;
+    font-size: 26px; margin: 0 0 14px;
+  }
+  h3 { font-size: 17px; margin: 22px 0 8px; }
+  p { margin: 0 0 14px; }
+  ul { margin: 0 0 14px; padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  .stages { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+  .stage {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px;
+  }
+  .stage .num { font-size: 13px; font-weight: 700; color: var(--accent); }
+  .stage h3 { margin: 4px 0 6px; font-size: 16px; }
+  .stage p { font-size: 14.5px; color: var(--muted); margin: 0; }
+  .callout {
+    background: var(--accent-soft); border-left: 4px solid var(--accent);
+    border-radius: 8px; padding: 16px 18px; margin: 16px 0;
+  }
+  .callout p:last-child { margin-bottom: 0; }
+  .table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 560px; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--accent); background: #16233a; }
+  tr:last-child td { border-bottom: 0; }
+  .tag { display: inline-block; font-size: 12.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .tag.good { color: var(--good); background: var(--good-soft); }
+  .tag.danger { color: var(--danger); background: var(--danger-soft); }
+  .tag.ok { color: var(--good); background: var(--good-soft); }
+  .tag.fix { color: var(--warn); background: var(--warn-soft); }
+  .summary {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 22px 24px; font-size: 15.5px;
+  }
+  .summary .badge {
+    margin-top: 12px; font-weight: 600; color: var(--accent);
+  }
+  .grid2 { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+  .card h3 { margin-top: 0; }
+  .card ul { margin-bottom: 0; }
+  footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 14px; }
+  footer a { color: var(--accent); }
+  .stage .num.s2 { color: var(--warn); }
+  .stage .num.s3 { color: var(--good); }
+  .tag.hint { color: var(--warn); background: var(--warn-soft); }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="name" href="index.html">&lt;mazhar.ali /&gt;</a>
+    <a href="index.html#artifacts">&larr; Back to portfolio</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <span class="eyebrow">Artifact 4</span>
+    <h1>Data Challenges in ML: <span class="grad">Clean, Fair, and Protected</span></h1>
+    <p class="lede">An AI-coached exercise working through three real-world data problems that machine learning teams face: messy data, biased history, and sensitive records that must be shared safely.</p>
+    <dl class="meta">
+      <div><dt>Course</dt><dd>AIML-500, Indiana Wesleyan University</dd></div>
+      <div><dt>Program</dt><dd>Master of Science - Computer Info Systems - AI Spec</dd></div>
+      <div><dt>Format</dt><dd>Scenario-based dialogue with an AI coach</dd></div>
+      <div><dt>Completed</dt><dd>November 2026</dd></div>
+    </dl>
+  </div>
+
+  <section>
+    <h2>Overview</h2>
+    <p>For this class activity I worked through three realistic scenarios with an AI coach (the "Data Challenge Scenarios Coach," running on Claude). In each one I had to make a decision, explain my reasoning, and answer follow-up questions that tested my assumptions.</p>
+    <p>My earlier artifacts showed that I can <strong>build</strong> an AI tool, <strong>choose</strong> the right AI method, and <strong>evaluate</strong> AI output. This one shows a fourth skill: <strong>judging whether the data behind a model can be trusted</strong>. That covers how clean it is, whether it is fair, and whether it is handled securely.</p>
+  </section>
+
+  <section>
+    <h2>Skills Demonstrated</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>Data quality</h3>
+        <ul>
+          <li>Ordering cleaning steps (duplicates before spam)</li>
+          <li>Auditing labels, not just text</li>
+          <li>Spotting train/test leakage</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Responsible scaling</h3>
+        <ul>
+          <li>Questioning results on historical test data</li>
+          <li>Adapting to a new population</li>
+          <li>Adding human review as a safeguard</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Privacy and security</h3>
+        <ul>
+          <li>De-identification and its limits</li>
+          <li>Authorization and access control</li>
+          <li>Testing a model at each site separately</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>The Activity</h2>
+    <div class="stages">
+      <div class="stage">
+        <div class="num">Scenario 1</div>
+        <h3>ReviewPulse</h3>
+        <p>Prepare 800,000 messy customer reviews (duplicates, spam, emoji, many languages) for a sentiment model.</p>
+      </div>
+      <div class="stage">
+        <div class="num s2">Scenario 2</div>
+        <h3>TalentBridge</h3>
+        <p>Decide whether a résumé-screening model trained on one company's hiring history can scale to a new country.</p>
+      </div>
+      <div class="stage">
+        <div class="num s3">Scenario 3</div>
+        <h3>Two Hospitals</h3>
+        <p>Design a way for two hospitals to build a diagnostic model together without exposing patient data.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What Happened</h2>
+
+    <h3>Scenario 1: Cleaning 800,000 reviews</h3>
+    <p>I proposed a sequence: sort the reviews by star rating, remove duplicates, then filter spam. Removing duplicates first makes sense, because bots often post the same text many times, so the spam problem shrinks before you reach it.</p>
+    <div class="callout">
+      <p><strong>The catch:</strong> the sentiment labels come from those same star ratings. A 5-star review that says "broke after a day" teaches the model the wrong thing. I recognized that the labels need checking too, and chose to have people review a random sample, because hand-checking 800,000 reviews is not realistic.</p>
+    </div>
+    <p>I also explained why duplicates must be removed <em>before</em> splitting data into training and test sets. If the same review lands in both, the test score is "not authentic": the model is remembering, not generalizing.</p>
+
+    <h3>Scenario 2: Scaling a hiring model</h3>
+    <p>I identified that the model had only been proven on the company's own history, and that ten times the volume means the whole operation has to scale, not just the model. My first idea was a bigger model. After being asked whether a bigger model trained on the same old data would fix differences in résumé styles, schools, and languages, I revised my plan: adapt the screening criteria to the new country's job market and add a <strong>human second review</strong>.</p>
+    <div class="callout">
+      <p><strong>What I learned from the coach:</strong> past hiring decisions are not neutral truth. If they carried hidden bias, the model learns it as the "right answer" and repeats it at ten times the scale. The way to catch this is to compare outcomes across groups of applicants, not just look at overall accuracy.</p>
+    </div>
+
+    <h3>Scenario 3: Sharing hospital data safely</h3>
+    <p>I proposed removing identifying details (name, address) while keeping medically useful fields like age and diagnosis, and adding an <strong>authorization step</strong> so only approved people can access the shared data. The coach pointed out a residual risk: a rare disease plus age, hospital, and doctor name can still narrow things down to one person, so de-identification lowers risk but doesn't remove it.</p>
+    <p>With hints, I worked through how to check that the two hospitals' records "speak the same language" (matching codes and units), and chose to test the model <strong>separately at each hospital</strong>, because one mixed score can hide poor results at one site.</p>
+
+    <h3>My decisions at a glance</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Scenario</th><th>My decision</th><th>How I got there</th><th>Key lesson</th></tr></thead>
+        <tbody>
+          <tr><td>Reviews</td><td>Sort, remove duplicates, filter spam</td><td><span class="tag ok">Independent</span></td><td>Order matters; duplicates first.</td></tr>
+          <tr><td>Reviews</td><td>Check labels with a human-reviewed sample</td><td><span class="tag hint">After a probing question</span></td><td>Labels need auditing too.</td></tr>
+          <tr><td>Reviews</td><td>Remove duplicates before the train/test split</td><td><span class="tag hint">After a probing question</span></td><td>Leakage inflates test scores.</td></tr>
+          <tr><td>Hiring</td><td>Don't trust historical test results alone</td><td><span class="tag ok">Independent</span></td><td>Familiar data ≠ new country.</td></tr>
+          <tr><td>Hiring</td><td>Local criteria + human second review</td><td><span class="tag fix">Revised my first idea</span></td><td>A bigger model doesn't fix a data gap.</td></tr>
+          <tr><td>Hospitals</td><td>De-identify, keep age, require authorization</td><td><span class="tag ok">Independent</span></td><td>Trade usefulness against exposure.</td></tr>
+          <tr><td>Hospitals</td><td>Test the model at each site separately</td><td><span class="tag hint">After hints</span></td><td>Averages can hide failures.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Completion Summary</h2>
+    <p>The AI coach generated this summary at the end of the session (excerpt):</p>
+    <div class="summary">
+      <p>MK proposed a clear sequence: sort reviews by star rating, remove duplicates, then filter spam. After a probing question, MK recognized that star-based labels may not match the review text and must be checked, and chose human review of a random sample. MK also explained that duplicates in both the training and test sets would make the test score "not authentic."</p>
+      <p>MK identified on their own that the hiring model was only proven on the company's own history, and revised an initial "bigger model" idea toward adapting the screening criteria to the new country and adding a human second review. For the hospitals, MK proposed removing identifying details while keeping medically useful fields like age, added an authorization step to control access, and, after hints, chose to test the model separately at each hospital.</p>
+      <p class="badge">Area to keep developing: questioning whether historical labels are themselves biased.</p>
+    </div>
+    <p style="margin-top:14px"><a href="Data_Challenges_Summary_APA.pdf" target="_blank" rel="noopener" style="color:var(--accent)">Download the full summary and reflection (APA, PDF) &rarr;</a></p>
+  </section>
+
+  <section>
+    <h2>Why This Matters for My Career</h2>
+    <p>I am working toward a role in cybersecurity or AI development. Security tools increasingly use machine learning to flag threats, and the same three data problems show up there:</p>
+    <ul>
+      <li><strong>Clean data:</strong> duplicate or mislabeled alerts in training data make a detection model look more accurate than it really is. Cleaning and labeling must be checked before training.</li>
+      <li><strong>Distribution shift:</strong> a model trained on last year's attacks or one company's network may miss new attack patterns in a different environment. It needs to be tested in the setting where it will actually run.</li>
+      <li><strong>Privacy and access:</strong> organizations that share threat data must remove sensitive details and control who can see the shared data, and they must remember that removing names doesn't make data fully anonymous.</li>
+    </ul>
+    <p>This connects to my earlier artifacts: a security chatbot (Artifact 1) or any AI system is only as trustworthy as the data it learns from and the controls around it.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Mazhar Mohammed Khursheed Ali &middot; AIML-500 Professional Portfolio &middot; <a href="index.html">Back to portfolio</a>
+  </div>
+</footer>
+
+</body>
+</html>
