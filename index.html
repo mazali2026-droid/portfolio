@@ -112,6 +112,17 @@
   .toolchips { display: flex; flex-wrap: wrap; gap: 8px; }
   .toolchips span { font-size: 0.85rem; padding: 4px 11px; border-radius: 8px; background: var(--card2); border: 1px solid var(--line); }
 
+  /* Audience */
+  .audience { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .audience p { margin: 0 0 14px; color: #c9d4e3; }
+  .audience p:last-child { margin: 0; }
+  .audience h3 { margin: 0 0 12px; font-size: 1.05rem; }
+  .audience ul { margin: 0; padding-left: 18px; color: #c9d4e3; }
+  .audience li { margin-bottom: 8px; }
+  .audience li:last-child { margin-bottom: 0; }
+  .audience li b { color: var(--ink); }
+  .artifact .top h4 { margin: 14px 0 6px; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--cyan); font-family: 'JetBrains Mono', monospace; font-weight: 500; }
+
   footer { margin-top: 72px; border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 0.9rem; }
 
   .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
@@ -122,7 +133,7 @@
     .hero .wrap { grid-template-columns: 1fr; gap: 22px; }
     .avatar { width: 110px; height: 110px; }
     .hero h1 { font-size: 2rem; }
-    .about { grid-template-columns: 1fr; }
+    .about, .audience { grid-template-columns: 1fr; }
     .fields { grid-template-columns: 1fr; padding: 4px 18px 22px; }
     .artifact .top { padding: 22px 18px 18px; }
     .vp-card { padding: 22px 18px; }
@@ -137,6 +148,7 @@
   <div class="wrap">
     <a class="logo" href="#top">&lt;mazhar.ali /&gt;</a>
     <div class="links">
+      <a href="#audience">Audience</a>
       <a href="#about">About</a>
       <a href="#education">Education</a>
       <a href="#skills">Skills</a>
@@ -179,8 +191,29 @@
     <p class="text">As an aspiring SOC analyst and AI developer, I help security teams use AI to understand threats faster and respond with confidence. I combine hands-on SOC training and SIEM experience with generative AI skills to build practical tools that make complex security work easier. With an MBA in Marketing, I can also explain technical risks in clear, simple language that decision-makers understand.</p>
   </div>
 
+  <section id="audience" class="reveal">
+    <div class="sec-head"><span class="num">01</span><h2>Who This Portfolio Is For</h2><span class="rule"></span></div>
+    <div class="audience">
+      <div class="card">
+        <h3>Target Audience</h3>
+        <p>This portfolio is for hiring managers and team leads in cybersecurity and AI, especially those hiring SOC analysts or junior AI developers.</p>
+        <p>These readers need people who can work with security tools and AI at the same time, judge when AI can be trusted, and explain technical results clearly to non-technical decision-makers. My portfolio shows each of these skills with real, hands-on work.</p>
+        <div class="toolchips"><span>SOC Hiring Managers</span><span>Security Team Leads</span><span>AI Development Teams</span></div>
+      </div>
+      <div class="card">
+        <h3>Why It Is Relevant to Them</h3>
+        <ul>
+          <li><b>Artifact 01:</b> I can build a working AI tool that helps analysts handle security alerts.</li>
+          <li><b>Artifact 02:</b> I can choose the right AI method for a problem before it is built.</li>
+          <li><b>Artifact 03:</b> I know where AI output can fail and when it must be verified.</li>
+          <li><b>Artifact 04:</b> I can judge whether the data behind a model is clean, fair, and protected.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section id="about" class="reveal">
-    <div class="sec-head"><span class="num">01</span><h2>About Me</h2><span class="rule"></span></div>
+    <div class="sec-head"><span class="num">02</span><h2>About Me</h2><span class="rule"></span></div>
     <div class="about">
       <div class="card">
         <p>I am a graduate student at Indiana Wesleyan University, pursuing a Master of Science - Computer Info Systems - AI Spec. My goal is to work in cybersecurity or as a developer in AI fields. Before moving into technology, I earned a BBA (2016) and an MBA in Marketing (2019) from Osmania University, which gave me a strong foundation in business strategy, communication, and understanding what organizations need. In 2025, I completed a Security Operations Center (SOC) course at Full Stack Academy, where I gained hands-on experience with SIEM tools. I enjoy building practical tools that make complex technical work easier to understand, and this portfolio shows my progress as I learn and grow in AI and security.</p>
@@ -194,7 +227,7 @@
   </section>
 
   <section id="education" class="reveal">
-    <div class="sec-head"><span class="num">02</span><h2>Education &amp; Training</h2><span class="rule"></span></div>
+    <div class="sec-head"><span class="num">03</span><h2>Education &amp; Training</h2><span class="rule"></span></div>
     <div class="timeline">
       <div class="t-item card">
         <h3>Master of Science - Computer Info Systems - AI Spec <span class="badge">In Progress</span></h3>
@@ -217,7 +250,7 @@
   </section>
 
   <section id="skills" class="reveal">
-    <div class="sec-head"><span class="num">03</span><h2>Skills</h2><span class="rule"></span></div>
+    <div class="sec-head"><span class="num">04</span><h2>Skills</h2><span class="rule"></span></div>
     <div class="skills">
       <div class="card">
         <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
@@ -238,12 +271,13 @@
   </section>
 
   <section id="artifacts" class="reveal">
-    <div class="sec-head"><span class="num">04</span><h2>Artifacts</h2><span class="rule"></span></div>
+    <div class="sec-head"><span class="num">05</span><h2>Artifacts</h2><span class="rule"></span></div>
 
     <article class="card artifact">
       <div class="top">
         <span class="tag">ARTIFACT 01 · AI LAB</span>
         <h3>Security Alert Helper: An AI Chatbot for Junior SOC Analysts</h3>
+        <h4>Introduction</h4>
         <p class="intro">A working AI chatbot I built that helps new Security Operations Center (SOC) analysts understand security alerts and decide what to do first.</p>
         <div class="shot" id="shot"><img src="chatbot-screenshot.png" alt="Screenshot of the Security Alert Helper chatbot answering a security alert" onerror="document.getElementById('shot').remove()"></div>
         <div class="cta">
@@ -286,6 +320,7 @@
       <div class="top">
         <span class="tag">ARTIFACT 02 · AI/ML ANALYSIS</span>
         <h3>Choosing the Right AI: Machine Learning vs. Deep Learning</h3>
+        <h4>Introduction</h4>
         <p class="intro">A case analysis that compares two real-world AI systems and explains why one problem calls for traditional machine learning and the other needs deep learning.</p>
         <div class="shot diagram">
           <svg viewBox="0 0 640 230" role="img" aria-label="Machine learning uses features a person picks from table data to train an SVM; deep learning learns features from raw images through many layers of a CNN">
@@ -354,6 +389,7 @@
       <div class="top">
         <span class="tag">ARTIFACT 03 · LLM EVALUATION</span>
         <h3>How LLMs Learn, and Where They Need Backup</h3>
+        <h4>Introduction</h4>
         <p class="intro">An AI-guided exercise on how large language models are trained, why they hallucinate, and how to decide when their output can be trusted and when it must be verified.</p>
         <div class="shot diagram">
           <svg viewBox="0 0 640 230" role="img" aria-label="Training text teaches a language model to predict the next word, which produces fluent answers. Some tasks are a good fit for the model alone; others are a danger zone that needs tools, sources, or experts.">
@@ -423,6 +459,7 @@
       <div class="top">
         <span class="tag">ARTIFACT 04 · DATA CHALLENGES</span>
         <h3>Data Challenges in ML: Clean, Fair, and Protected</h3>
+        <h4>Introduction</h4>
         <p class="intro">An AI-coached exercise working through three real-world data problems: messy data, biased history, and sensitive records that must be shared safely.</p>
         <div class="shot diagram">
           <svg viewBox="0 0 640 230" role="img" aria-label="Raw data passes three checks, clean, fair, and protected, before it becomes a trustworthy model.">
