@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artifact 5 – AI Incident Analysis | Mazhar Ali</title>
+<meta name="description" content="Portfolio Artifact 5: an ethical analysis of Facebook's facial recognition privacy case, covering consent, biometric data security, and accountability.">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){t='dark'}document.documentElement.setAttribute('data-mode',t);document.documentElement.classList.add('js')})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Orbitron:wght@600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="page">
+
+<nav class="site-nav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="mono">MA</span><span class="full">Mazhar Ali</span></a>
+    <div class="nav-links"><a href="index.html#artifacts">← Back to portfolio</a><a href="artifacts.html">All Artifacts</a></div>
+    <div class="nav-actions">
+      <a class="btn btn-ghost btn-sm btn-resume" data-resume href="resume.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg><span class="lbl">Resume</span></a>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <div class="hero">
+    <span class="eyebrow">Artifact 5</span>
+    <h1>AI Incident Analysis: <span class="grad">Facebook's Facial Recognition Case</span></h1>
+    <p class="lede">An ethical analysis of a real AI incident, where a photo-tagging feature built face templates of users without clear consent, and what it teaches about building AI that respects people's data.</p>
+    <dl class="meta">
+      <div><dt>Course</dt><dd>AIML-500, Indiana Wesleyan University</dd></div>
+      <div><dt>Program</dt><dd>Master of Science - Computer Info Systems - AI Spec</dd></div>
+      <div><dt>Format</dt><dd>Case study and ethical analysis</dd></div>
+      <div><dt>Completed</dt><dd>December 2026</dd></div>
+    </dl>
+    <div class="figure shot diagram">
+          <svg viewBox="0 0 640 230" role="img" aria-label="Uploaded photos become face templates. Three ethical issues, consent, security, and accountability, lead to a privacy-by-design approach.">
+            <rect width="640" height="230" fill="#0f1726"/>
+            <rect x="20" y="85" width="90" height="60" rx="10" fill="#16233a" stroke="#22324b"/>
+            <circle cx="65" cy="108" r="10" fill="none" stroke="#93a3b8" stroke-width="2"/>
+            <path d="M47 135 Q65 116 83 135" fill="none" stroke="#93a3b8" stroke-width="2"/>
+            <text x="65" y="166" fill="#93a3b8" font-size="11" text-anchor="middle" font-family="Inter, sans-serif">Uploaded photo</text>
+            <path d="M114 115 H136" stroke="#22d3ee" stroke-width="2" marker-end="url(#e1)"/>
+            <rect x="142" y="88" width="100" height="54" rx="27" fill="rgba(34,211,238,.1)" stroke="#22d3ee"/>
+            <text x="192" y="111" fill="#e8eef7" font-size="12" text-anchor="middle" font-family="Inter, sans-serif">Face</text>
+            <text x="192" y="127" fill="#e8eef7" font-size="12" text-anchor="middle" font-family="Inter, sans-serif">template</text>
+            <path d="M246 108 L282 62" stroke="#22d3ee" stroke-width="2" marker-end="url(#e1)"/>
+            <path d="M246 115 H282" stroke="#fbbf24" stroke-width="2" marker-end="url(#e2)"/>
+            <path d="M246 122 L282 168" stroke="#f87171" stroke-width="2" marker-end="url(#e3)"/>
+            <rect x="288" y="34" width="140" height="44" rx="10" fill="rgba(34,211,238,.1)" stroke="#22d3ee"/>
+            <text x="358" y="61" fill="#22d3ee" font-size="13" font-weight="700" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif">Consent?</text>
+            <rect x="288" y="93" width="140" height="44" rx="10" fill="rgba(251,191,36,.12)" stroke="#fbbf24"/>
+            <text x="358" y="120" fill="#fbbf24" font-size="13" font-weight="700" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif">Security?</text>
+            <rect x="288" y="152" width="140" height="44" rx="10" fill="rgba(248,113,113,.12)" stroke="#f87171"/>
+            <text x="358" y="179" fill="#f87171" font-size="13" font-weight="700" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif">Accountability?</text>
+            <path d="M432 56 L486 104" stroke="#34d399" stroke-width="2"/>
+            <path d="M432 115 H486" stroke="#34d399" stroke-width="2"/>
+            <path d="M432 174 L486 126" stroke="#34d399" stroke-width="2"/>
+            <path d="M486 115 H500" stroke="#34d399" stroke-width="2" marker-end="url(#e4)"/>
+            <rect x="506" y="82" width="118" height="66" rx="10" fill="#34d399"/>
+            <text x="565" y="110" fill="#06101f" font-size="13" font-weight="700" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif">Privacy</text>
+            <text x="565" y="128" fill="#06101f" font-size="13" font-weight="700" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif">by design</text>
+            <defs>
+              <marker id="e1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#22d3ee"/></marker>
+              <marker id="e2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fbbf24"/></marker>
+              <marker id="e3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f87171"/></marker>
+              <marker id="e4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#34d399"/></marker>
+            </defs>
+          </svg>
+    </div>
+  </div>
+
+  <section>
+    <h2>Overview</h2>
+    <p>For this activity, I chose a well-documented AI incident from the last ten years, summarized the facts, and analyzed three ethical issues it raised. For each issue I explained why I chose it, how my thinking developed, and a practical solution.</p>
+    <p>My earlier artifacts showed that I can <strong>build</strong> an AI tool, <strong>choose</strong> the right AI method, <strong>evaluate</strong> AI output, and <strong>judge</strong> the data behind a model. This final artifact adds a fifth skill: <strong>evaluating the ethical and privacy impact of an AI system on real people</strong>.</p>
+  </section>
+
+  <section>
+    <h2>Skills Demonstrated</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>AI ethics</h3>
+        <ul>
+          <li>Spotting ethical issues in a real system</li>
+          <li>Informed consent and user choice</li>
+          <li>Accountability for AI outcomes</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Security thinking</h3>
+        <ul>
+          <li>Risks of storing biometric data</li>
+          <li>Data minimization and retention</li>
+          <li>Privacy by design</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Research</h3>
+        <ul>
+          <li>Verifying facts with news and legal sources</li>
+          <li>Summarizing a complex case in 100 words</li>
+          <li>Turning analysis into practical solutions</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>The Case at a Glance</h2>
+    <p>Facebook's Tag Suggestions feature used facial recognition to scan uploaded photos, create a "face template" for each user, and suggest who to tag. It was turned on by default, and users were not clearly told how their face data was collected or how long it was kept.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Year</th><th>What happened</th></tr></thead>
+        <tbody>
+          <tr><td class="yr">2011</td><td>Facebook launches Tag Suggestions, powered by facial recognition and turned on by default.</td></tr>
+          <tr><td class="yr">2015</td><td>Illinois users sue under the state's Biometric Information Privacy Act.</td></tr>
+          <tr><td class="yr">Feb 2021</td><td>A federal judge approves a $650 million settlement, one of the largest privacy settlements in U.S. history.</td></tr>
+          <tr><td class="yr">Nov 2021</td><td>Facebook shuts down its face recognition system and deletes more than a billion face templates.</td></tr>
+          <tr><td class="yr">Jul 2024</td><td>Meta agrees to a $1.4 billion settlement with Texas over the same kind of data collection.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Three Ethical Issues</h2>
+
+    <div class="issue">
+      <div class="num c1">Issue 1</div>
+      <h3>Lack of Informed Consent</h3>
+      <h4>Why I chose it</h4>
+      <p>Facebook switched the feature on without really asking people. Using someone's face without clear permission is where the whole problem starts.</p>
+      <h4>My thought process</h4>
+      <p>My first reaction was that photo tagging sounds harmless, even useful. But a setting nobody noticed isn't the same as saying yes. Most users didn't know a template of their face existed, and since friends could upload photos at any time, people had little control over when their face was scanned.</p>
+      <div class="fix"><h4>My solution</h4><p>Make any feature that uses someone's face opt-in, with a short, plain explanation of what is collected and why. The Illinois settlement pushed Facebook to do exactly this.</p></div>
+    </div>
+
+    <div class="issue">
+      <div class="num c2">Issue 2</div>
+      <h3>Security and Retention of Biometric Data</h3>
+      <h4>Why I chose it</h4>
+      <p>You can change a password after a breach, but you can't change your face. As a cybersecurity student, this one stood out to me right away.</p>
+      <h4>My thought process</h4>
+      <p>Facebook held face templates for over a billion people, and the lawsuit said users weren't told how long that data would be kept. A breach of that database could never be undone, and a collection that large is exactly what attackers look for. The longer it sits there without a clear purpose, the bigger the risk becomes.</p>
+      <div class="fix"><h4>My solution</h4><p>Keep only the biometric data that's truly needed, delete it on a clear schedule, and encrypt what is stored. Where possible, process it on the user's own device so there is no central database to steal.</p></div>
+    </div>
+
+    <div class="issue">
+      <div class="num c3">Issue 3</div>
+      <h3>Accountability and Gaps in Regulation</h3>
+      <h4>Why I chose it</h4>
+      <p>Facebook only made big changes after years of lawsuits and regulatory pressure. That made me ask who is responsible for ethical AI when a company won't act on its own.</p>
+      <h4>My thought process</h4>
+      <p>Illinois users were compensated because their state had a strong biometric privacy law, but people in most other states had nothing similar, so privacy depended on where you lived. When Facebook shut the system down, it pointed to growing concerns and the lack of clear rules from regulators, which suggests legal pressure did more than internal ethics.</p>
+      <div class="fix"><h4>My solution</h4><p>A national biometric privacy standard would protect everyone equally. Companies should also run a privacy and ethics review before launching any AI feature that uses personal data, not after they are sued.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>How My Thinking Changed</h2>
+    <div class="callout">
+      <p><strong>My starting assumption:</strong> the biggest risk with facial recognition is accuracy, such as the system confusing two people.</p>
+      <p><strong>What I learned:</strong> this case wasn't about the system getting faces wrong, and it still harmed people's privacy. A tool can work well and still be built the wrong way. The real questions are how the data is collected, how it's protected, and who takes responsibility.</p>
+    </div>
+    <p style="margin-top:14px"><a href="AI_Incident_Analysis.pdf" target="_blank" rel="noopener" >Download the full analysis (PDF) &rarr;</a></p>
+  </section>
+
+  <section>
+    <h2>Why This Matters for My Career</h2>
+    <p>I am working toward a role in cybersecurity or AI development, and this case connects directly to that work:</p>
+    <ul>
+      <li><strong>Privacy by design:</strong> consent, data minimization, and retention limits should be planned before any AI system is built, not added after a problem.</li>
+      <li><strong>Protecting sensitive data:</strong> biometric data can't be reset after a breach, so it needs stronger protection than almost any other data a company holds.</li>
+      <li><strong>Clear ownership:</strong> every AI system that affects people needs someone accountable for its outcomes.</li>
+    </ul>
+    <p>This connects to my earlier artifacts: building an AI tool (Artifact 1), choosing methods (Artifact 2), checking output (Artifact 3), and trusting data (Artifact 4) all matter, but an AI system also has to respect the people it affects.</p>
+  </section>
+
+  <section>
+    <h2>Sources Used to Validate the Case</h2>
+    <ul class="sources">
+      <li>Courthouse News Service (2021). Judge poised to approve historic $650M Facebook privacy settlement. <a href="https://www.courthousenews.com/judge-poised-to-approve-historic-650m-facebook-privacy-settlement/" target="_blank" rel="noopener">courthousenews.com</a></li>
+      <li>Bloomberg Law (2021, February 26). Facebook's $650 million privacy settlement approved by judge. <a href="https://news.bloomberglaw.com/ip-law/650-million-facebook-privacy-settlement-approved-by-judge" target="_blank" rel="noopener">news.bloomberglaw.com</a></li>
+      <li>NPR (2021, November 2). Facebook to delete users' facial-recognition data after privacy complaints. <a href="https://www.npr.org/2021/11/02/1051504165/facebook-delete-facial-recognition-data-privacy" target="_blank" rel="noopener">npr.org</a></li>
+      <li>Office of the Texas Attorney General (2024, July 30). Attorney General Ken Paxton secures $1.4 billion settlement with Meta. <a href="https://www.texasattorneygeneral.gov/news/releases/attorney-general-ken-paxton-secures-14-billion-settlement-meta-over-its-unauthorized-capture" target="_blank" rel="noopener">texasattorneygeneral.gov</a></li>
+      <li>Associated Press (2024, July 30). Meta agrees to $1.4B settlement with Texas in privacy lawsuit over facial recognition. <a href="https://abcnews.go.com/US/wireStory/meta-agrees-14b-settlement-texas-privacy-lawsuit-facial-112405253" target="_blank" rel="noopener">abcnews.go.com</a></li>
+    </ul>
+    <p class="note">I used Claude (Anthropic) to help research sources and organize the structure of this analysis.</p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Mazhar Mohammed Khursheed Ali · AIML-500 Professional Portfolio, Indiana Wesleyan University</span>
+    <a href="index.html#artifacts">← Back to portfolio</a>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,118 +1,31 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-mode="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Artifact 3 – How LLMs Learn | Mazhar Ali</title>
 <meta name="description" content="Portfolio Artifact 3: an AI-guided exercise on how large language models are trained, why they hallucinate, and when their output needs verification.">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){t='dark'}document.documentElement.setAttribute('data-mode',t);document.documentElement.classList.add('js')})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #0a0f1a; --surface: #121c2e; --text: #e8eef7; --muted: #93a3b8; --line: #22324b;
-    --accent: #22d3ee; --accent-soft: rgba(34,211,238,0.10);
-    --good: #34d399; --good-soft: rgba(52,211,153,0.12);
-    --danger: #f87171; --danger-soft: rgba(248,113,113,0.12);
-    --warn: #fbbf24; --warn-soft: rgba(251,191,36,0.12);
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: "Inter", system-ui, -apple-system, Segoe UI, sans-serif;
-    font-size: 16px;
-    line-height: 1.65;
-  }
-  .wrap { max-width: 860px; margin: 0 auto; padding: 0 16px; }
-  header.top {
-    position: sticky; top: 0; z-index: 10;
-    border-bottom: 1px solid var(--line);
-    background: rgba(10,15,26,0.85); backdrop-filter: blur(10px);
-  }
-  header.top .wrap {
-    display: flex; justify-content: space-between; align-items: center;
-    padding-top: 14px; padding-bottom: 14px; gap: 12px; flex-wrap: wrap;
-  }
-  header.top a { color: var(--accent); text-decoration: none; font-weight: 500; }
-  header.top a:hover { text-decoration: underline; }
-  .name { font-family: "JetBrains Mono", monospace; color: var(--accent); font-weight: 500; }
-  .hero { padding: 48px 0 28px; }
-  h1 .grad { background: linear-gradient(90deg, #22d3ee, #3b82f6); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .eyebrow {
-    display: inline-block; font-family: "JetBrains Mono", monospace; font-size: 13px; font-weight: 600; letter-spacing: .06em;
-    text-transform: uppercase; color: var(--accent); background: var(--accent-soft);
-    padding: 4px 10px; border-radius: 999px;
-  }
-  h1 {
-    font-family: "Space Grotesk", Inter, system-ui, sans-serif;
-    font-size: clamp(30px, 5vw, 42px); line-height: 1.15; margin: 16px 0 12px;
-  }
-  .lede { font-size: 18px; color: var(--muted); max-width: 680px; margin: 0; }
-  .meta {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 12px; margin-top: 28px;
-  }
-  .meta div {
-    background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
-    padding: 12px 14px;
-  }
-  .meta dt { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 0; }
-  .meta dd { margin: 2px 0 0; font-weight: 500; }
-  section { padding: 28px 0; border-top: 1px solid var(--line); }
-  h2 {
-    font-family: "Space Grotesk", Inter, system-ui, sans-serif;
-    font-size: 26px; margin: 0 0 14px;
-  }
-  h3 { font-size: 17px; margin: 22px 0 8px; }
-  p { margin: 0 0 14px; }
-  ul { margin: 0 0 14px; padding-left: 22px; }
-  li { margin-bottom: 6px; }
-  .stages { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
-  .stage {
-    background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px;
-  }
-  .stage .num { font-size: 13px; font-weight: 700; color: var(--accent); }
-  .stage h3 { margin: 4px 0 6px; font-size: 16px; }
-  .stage p { font-size: 14.5px; color: var(--muted); margin: 0; }
-  .callout {
-    background: var(--accent-soft); border-left: 4px solid var(--accent);
-    border-radius: 8px; padding: 16px 18px; margin: 16px 0;
-  }
-  .callout p:last-child { margin-bottom: 0; }
-  .table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
-  table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 560px; }
-  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  th { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--accent); background: #16233a; }
-  tr:last-child td { border-bottom: 0; }
-  .tag { display: inline-block; font-size: 12.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
-  .tag.good { color: var(--good); background: var(--good-soft); }
-  .tag.danger { color: var(--danger); background: var(--danger-soft); }
-  .tag.ok { color: var(--good); background: var(--good-soft); }
-  .tag.fix { color: var(--warn); background: var(--warn-soft); }
-  .summary {
-    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
-    padding: 22px 24px; font-size: 15.5px;
-  }
-  .summary .badge {
-    margin-top: 12px; font-weight: 600; color: var(--accent);
-  }
-  .grid2 { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
-  .card h3 { margin-top: 0; }
-  .card ul { margin-bottom: 0; }
-  footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 14px; }
-  footer a { color: var(--accent); }
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Orbitron:wght@600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
 </head>
-<body>
+<body class="page">
 
-<header class="top">
+<nav class="site-nav">
   <div class="wrap">
-    <a class="name" href="index.html">&lt;mazhar.ali /&gt;</a>
-    <a href="index.html#artifacts">&larr; Back to portfolio</a>
+    <a class="brand" href="index.html"><span class="mono">MA</span><span class="full">Mazhar Ali</span></a>
+    <div class="nav-links"><a href="index.html#artifacts">← Back to portfolio</a><a href="artifacts.html">All Artifacts</a></div>
+    <div class="nav-actions">
+      <a class="btn btn-ghost btn-sm btn-resume" data-resume href="resume.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg><span class="lbl">Resume</span></a>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
   </div>
-</header>
+</nav>
 
 <main class="wrap">
 
@@ -126,6 +39,35 @@
       <div><dt>Format</dt><dd>Interactive dialogue with an AI tutor</dd></div>
       <div><dt>Completed</dt><dd>November 2026</dd></div>
     </dl>
+    <div class="figure shot diagram">
+          <svg viewBox="0 0 640 230" role="img" aria-label="Training text teaches a language model to predict the next word, which produces fluent answers. Some tasks are a good fit for the model alone; others are a danger zone that needs tools, sources, or experts.">
+            <rect width="640" height="230" fill="#0f1726"/>
+            <rect x="24" y="80" width="118" height="70" rx="10" fill="#16233a" stroke="#22324b"/>
+            <g stroke="#33507a" stroke-width="2"><line x1="40" y1="100" x2="126" y2="100"/><line x1="40" y1="114" x2="112" y2="114"/><line x1="40" y1="128" x2="120" y2="128"/></g>
+            <text x="83" y="172" fill="#93a3b8" font-size="12" text-anchor="middle" font-family="Inter, sans-serif">Training text</text>
+            <path d="M150 115 H186" stroke="#22d3ee" stroke-width="2" marker-end="url(#n1)"/>
+            <rect x="194" y="86" width="134" height="58" rx="29" fill="rgba(34,211,238,.1)" stroke="#22d3ee"/>
+            <text x="261" y="111" fill="#e8eef7" font-size="13" text-anchor="middle" font-family="Inter, sans-serif">Predict the</text>
+            <text x="261" y="128" fill="#e8eef7" font-size="13" text-anchor="middle" font-family="Inter, sans-serif">next word</text>
+            <path d="M336 115 H372" stroke="#22d3ee" stroke-width="2" marker-end="url(#n1)"/>
+            <rect x="380" y="86" width="104" height="58" rx="10" fill="#3b82f6"/>
+            <text x="432" y="111" fill="#fff" font-size="13" font-weight="700" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif">Fluent</text>
+            <text x="432" y="128" fill="#fff" font-size="13" font-weight="700" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif">answer</text>
+            <path d="M488 105 L522 68" stroke="#34d399" stroke-width="2" marker-end="url(#n2)"/>
+            <path d="M488 125 L522 162" stroke="#f87171" stroke-width="2" marker-end="url(#n3)"/>
+            <rect x="528" y="36" width="96" height="54" rx="10" fill="rgba(52,211,153,.12)" stroke="#34d399"/>
+            <text x="576" y="59" fill="#34d399" font-size="13" font-weight="700" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif">Good Fit</text>
+            <text x="576" y="77" fill="#93a3b8" font-size="11" text-anchor="middle" font-family="Inter, sans-serif">writing, ideas</text>
+            <rect x="528" y="140" width="96" height="54" rx="10" fill="rgba(248,113,113,.12)" stroke="#f87171"/>
+            <text x="576" y="163" fill="#f87171" font-size="13" font-weight="700" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif">Danger Zone</text>
+            <text x="576" y="181" fill="#93a3b8" font-size="11" text-anchor="middle" font-family="Inter, sans-serif">verify first</text>
+            <defs>
+              <marker id="n1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#22d3ee"/></marker>
+              <marker id="n2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#34d399"/></marker>
+              <marker id="n3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f87171"/></marker>
+            </defs>
+          </svg>
+    </div>
   </div>
 
   <section>
@@ -266,11 +208,12 @@
 
 </main>
 
-<footer>
+<footer class="site-footer">
   <div class="wrap">
-    Mazhar Mohammed Khursheed Ali &middot; AIML-500 Professional Portfolio &middot; <a href="index.html">Back to portfolio</a>
+    <span>© 2026 Mazhar Mohammed Khursheed Ali · AIML-500 Professional Portfolio, Indiana Wesleyan University</span>
+    <a href="index.html#artifacts">← Back to portfolio</a>
   </div>
 </footer>
-
+<script src="assets/site.js"></script>
 </body>
 </html>
